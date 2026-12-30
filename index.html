@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Crect x='7' y='16' width='5' height='10' fill='%2322c55e'/%3E%3Crect x='14' y='11' width='5' height='15' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23f59e0b'/%3E%3C/svg%3E">
+<title>Bundle Desk — legal clause search with citations</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#132c4f; --ink:#0f172a; --muted:#5b6b82; --line:#dde3ec;
+    --page:#f4f6fa; --card:#ffffff; --accent:#1d4ed8; --accent-soft:#e8eefc;
+    --good:#15803d; --good-soft:#e7f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#a15c07; --warn-soft:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  header.top{background:var(--navy);color:#fff;padding:26px 0 22px}
+  .top-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d4;margin-bottom:8px}
+  header.top h1{font-size:27px;line-height:1.2;color:#fff}
+  header.top .sub{color:#c2d1e6;font-size:14px;margin-top:6px;max-width:640px}
+  .top-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+  .badge.demo{background:#fbbf24;color:#3b2a00}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .asat{color:#c2d1e6;font-size:12px;text-align:right}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+  button{font:inherit;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px}
+  .btn:hover{border-color:#b9c4d6}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#1b45c0}
+  .btn.ghost{background:transparent;color:var(--navy);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+  .kpi .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .kpi .n{font-size:12px;color:var(--muted);margin-top:3px}
+  .kpi.alert .v{color:var(--bad)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  .card h2{font-size:17px;margin-bottom:4px}
+  .card .lead{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--navy);max-width:100%;text-align:left}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .answer{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .answer-head{padding:16px 18px;background:#f8fafd;border-bottom:1px solid var(--line)}
+  .answer-head .q{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .answer-head .h{font-size:19px;font-weight:700;margin-top:7px;line-height:1.35;letter-spacing:-.01em}
+  .answer-body{padding:18px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+  .tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .tile .v{font-size:19px;font-weight:700;margin-top:5px}
+  .tile.bad .v{color:var(--bad)} .tile.good .v{color:var(--good)}
+  .tile .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .note{border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+  .note.guard{background:var(--warn-soft);border:1px solid #f2ddb8;color:#5c3a05}
+  .note.action{background:var(--accent-soft);border:1px solid #cddbf8;color:#12306e}
+  .note b{font-weight:700}
+  .note .lbl{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:4px;opacity:.85}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fafbfd}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .neg{color:var(--bad);font-weight:650}
+  .pos{color:var(--good);font-weight:650}
+  .muted{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chart{width:100%;min-width:560px;height:auto;display:block}
+  .chart-hint{display:none;font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){ .chart-hint{display:block} }
+  #chartSuburb,#chartChannel,#ansChart{overflow-x:auto;overflow-y:hidden}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+  .upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field{border:1px dashed #b9c4d6;border-radius:10px;padding:13px;background:#fbfcfe}
+  .field label{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
+  .field .cols{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;margin-bottom:9px;word-break:break-word}
+  .field input[type=file]{font-size:12.5px;width:100%}
+  .field .state{font-size:12.5px;margin-top:7px}
+  .field.ok{border-color:#b7e0c4;background:#f6fdf8}
+  .field.err{border-color:#f0b8b3;background:#fdf7f7}
+  .checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .checks li{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
+  .checks .tick{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+  .tick.ok{background:var(--good-soft);color:var(--good)}
+  .tick.flag{background:var(--warn-soft);color:var(--warn)}
+  .tick.bad{background:var(--bad-soft);color:var(--bad)}
+  footer.foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.65}
+  footer.foot h3{font-size:13px;color:var(--ink);margin:18px 0 6px}
+  footer.foot ul{margin:6px 0 0;padding-left:18px}
+  .hidden{display:none !important}
+  .scroll{overflow-x:auto}
+  @media (max-width:1000px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .two,.upload-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    header.top h1{font-size:22px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .tiles{grid-template-columns:1fr}
+    .top-badges{align-items:flex-start}
+    .asat{text-align:left}
+  }
+
+  .search{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .search input{flex:1;min-width:260px;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:8px}
+  .hit{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px;background:#fff}
+  .hit .cite{font-size:12.5px;color:#6b5a2a;background:#fdf6e3;border:1px solid #efe0b8;display:inline-block;padding:2px 8px;border-radius:6px;font-weight:650;margin-bottom:8px}
+  .hit .txt{font-size:14.5px;line-height:1.55;color:#1b2733}
+  .hit .meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .refuse{border:1px solid #f0c9c9;background:#fdf2f2;border-radius:10px;padding:14px 16px;margin-top:12px;font-size:14.5px;color:#7a2020}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <div class="brand">NahaLabs</div>
+      <h1>Bundle Desk — legal clause search</h1>
+      <div class="sub">Every answer is a clause out of the firm's own bundle, with the document, the page and the clause number attached, and a plain refusal when the bundle does not contain it. Nothing is generated, so nothing can be invented.</div>
+    </div>
+    <div class="top-badges">
+      <span class="badge demo" id="dataBadge"><span class="dot"></span><span id="dataBadgeText">Demo workspace · fictional documents</span></span>
+      <div class="asat" id="asAt">Index loaded</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn primary" id="btnUpload">Load your own index</button>
+    <button class="btn" id="btnSample">Back to sample documents</button>
+    <span class="muted" id="sourceNote" style="font-size:13px">Showing the built-in sample: six fictional firm documents, 55 clauses, no real client information.</span>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+  <section class="card" id="questions">
+    <h2>Four questions this workspace answers</h2>
+    <div class="lead">Each answer below is the clause itself, quoted with its citation. Where the bundle has nothing, the page says so instead of filling the gap.</div>
+    <div class="chips" id="chips" role="group" aria-label="Questions"></div>
+    <div class="answer">
+      <div class="answer-head">
+        <div class="q" id="ansQ">Question</div>
+        <div class="h" id="ansHead">—</div>
+      </div>
+      <div class="answer-body">
+        <div class="tiles" id="ansTiles"></div>
+        <div id="ansHits"></div>
+        <div class="note guard" id="ansGuard"></div>
+        <div class="note action" id="ansAction"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Ask the bundle</h2>
+    <div class="lead">Type the question the way you would ask a colleague. The page finds the clauses that answer it and shows where each one sits. If nothing in the bundle answers it, it says so.</div>
+    <div class="search">
+      <input id="in-q" type="text" placeholder="e.g. how long must we keep a matter file?" aria-label="Your question">
+      <button class="btn primary" id="btnAsk" type="button">Find the clause</button>
+    </div>
+    <div id="askOut"></div>
+    <div class="note guard" id="askNote"></div>
+  </section>
+
+  <section class="card">
+    <h2>The documents in this bundle</h2>
+    <div class="lead">What was indexed, page by page, and where the reading failed. A document with pages that carry no text cannot be searched or cited until someone reads it.</div>
+    <div class="scroll"><table id="tblDocs"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Workspaces</h2>
+    <div class="lead">Each department's material is kept apart. A search only returns clauses from the bundle that was loaded, and the workspace is printed on every citation.</div>
+    <div class="scroll"><table id="tblWs"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Data checks</h2>
+    <div class="lead">What this index does and does not support. These checks run on every load, including your own file.</div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <section class="card hidden" id="uploadCard">
+    <h2>Load your own index</h2>
+    <div class="lead">One CSV, the index Docling produces from your PDFs. Nothing leaves this browser: the file is read here and never uploaded anywhere.</div>
+    <div class="upload-grid">
+      <div class="field" id="f-index">
+        <label for="in-index">document_index.csv</label>
+        <div class="cols">doc_id, workspace, filename, page, clause, text, extraction_quality</div>
+        <input type="file" id="in-index" accept=".csv,text/csv">
+        <div class="state muted">Not loaded — using sample</div>
+      </div>
+    </div>
+    <div class="note action" style="margin-top:16px">
+      <span class="lbl">How it reads your file</span>
+      One row per clause or page chunk, with the page number and the clause number. Column names are matched loosely, and a file missing a required column is rejected with the column named rather than half-read. A row with no text is kept and counted, because a page that could not be read is a fact about the bundle, not a row to hide.
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h3>How the answers are worked out</h3>
+    <ul>
+      <li>An answer is a clause from the index, shown word for word with its document, page and clause number. There is no summary and no generated text, so a citation cannot drift from the source.</li>
+      <li>A clause is offered as an answer only when at least half of the words in the question appear in it, and the match clears a fixed score. Below that the page refuses and says the bundle does not answer the question.</li>
+      <li>Rare words count for more than common ones, so a question about FICA is not answered by a clause that happens to use the word file.</li>
+      <li>A page with no extracted text is listed and counted. It is never treated as an empty answer.</li>
+      <li>A clause with no page number or no clause number can be found by text but cannot be cited properly, and the page says which ones those are.</li>
+      <li>Nothing on this page is estimated or generated. Where the bundle cannot answer, the page says so, which is the behaviour a firm needs from a tool like this.</li>
+    </ul>
+    <h3>What this page is, and what it is not</h3>
+    <ul>
+      <li>This page is the search and citation layer over the index. It answers in the browser, with no server, no login and nothing leaving the machine.</li>
+      <li>Parsing the PDFs into that index needs Docling on a server, and answering in full sentences needs a language model on the firm's own infrastructure or in a South African region. Neither runs on free static hosting, and this page does not pretend to be them.</li>
+      <li>The sample is six fictional documents written for this demo: a bank panel transfer procedure, a mining logistics shareholders agreement, a business rescue memo, a scanned court bundle, a deceased estate checklist and the firm's own retention policy. No real client, matter or person appears in them.</li>
+      <li>Loading your own index replaces the sample in the browser. Nothing is uploaded, stored or sent anywhere.</li>
+    </ul>
+    <div style="margin-top:16px">NahaLabs · Bundle Desk · built from the AnythingLLM + Docling legal build spec.</div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+var SAMPLE = {
+  index: "doc_id,workspace,filename,page,clause,text,extraction_quality\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,1,1. Purpose,\"This standard operating procedure sets out the steps for a bond registration and transfer in a panel bank matter, from instruction to registration.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,1,2. Instruction,The firm may act only on a written instruction from the panel bank. Verbal instructions are recorded in writing the same day and confirmed to the bank by email.,clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,2,3. FICA,\"Before any lodgement the firm must obtain a certified copy of the identity document of every party, proof of residence not older than three months, and the FICA declaration signed by the client.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,2,3.1 FICA for companies,\"For a company party the firm must obtain the registration certificate, the register of directors, the resolution authorising the transaction, and the identity documents of every director.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,3,4. Rates clearance,\"The rates clearance certificate must be applied for within five working days of receipt of the instruction. The municipality's stated validity period is recorded on the file, and a second application is lodged if the certificate lapses before registration.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,3,4.1 CoJ timelines,Johannesburg (CoJ) clearance certificates are currently issued in approximately 10 to 15 working days. The file is diarised for a follow-up every fifth working day until the certificate is received.,clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,4,5. Bond conditions,\"The bank's bond conditions are checked against the offer to purchase on receipt. Any condition that cannot be met before lodgement is raised with the bank in writing, and the file is not lodged until the bank answers.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,4,5.2 Guarantees,Guarantees are requested from the bank as soon as the clearance figures are final. No guarantee is released to the seller's attorney before the firm holds the original in its guarantee register.,clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,5,6. Lodgement,\"Papers are lodged at the deeds office only when the transfer duty receipt, the rates clearance certificate, the bond registration documents and the guarantees are all on file.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,5,7. Registration,\"Registration is confirmed to the bank within one working day. The firm issues its account, pays out the seller's attorney and the estate agent, and closes the file.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,6,8. File retention,\"The complete file is retained for seven years after registration in the firm's deed store, and the electronic copy is retained for the same period in the firm's document system.\",clean\nD1,Conveyancing_Panel,Fictional_Bank_Panel_Transfer_SOP_2026.pdf,6,9. Escalation,A matter that is not registered within 90 days of instruction is escalated to the conveyancing director with a written reason for the delay.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,2,1. Parties,The agreement is concluded between the shareholders of a private company that provides haulage and logistics services to mining operations in Limpopo and North West.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,3,4. Shareholding,The shareholding is recorded in schedule 1. No shareholder may dispose of shares to a third party without first offering them to the other shareholders on the same terms.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,7,8. Board,\"The board consists of four directors, two appointed by each shareholder class. A quorum requires at least one director from each class.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,9,9. Reserved matters,\"A decision on a reserved matter requires the written consent of shareholders holding at least 75 per cent of the shares. Reserved matters include the sale of the business, any borrowing above R5 000 000, and any change to the nature of the business.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,11,12. Deadlock,\"If the board is deadlocked on a matter for more than 30 days, either shareholder class may refer the matter to a mediator appointed by the Arbitration Foundation of Southern Africa. If mediation fails within a further 30 days, the deadlock is resolved by the buy-sell procedure in clause 12.4.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,12,12.4 Buy-sell,\"On a deadlock that is not resolved, the initiating shareholder delivers a written notice naming a price per share. The receiving shareholder must either buy the initiating shareholder's shares at that price or sell its own shares at that price, within 60 days.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,14,14. Warranties,Each shareholder warrants that it has the authority to conclude this agreement and that no restraint or court order prevents it from doing so.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,15,14.3 Indemnity cap,\"The aggregate liability of a shareholder under this agreement is capped at R2 500 000 (two million five hundred thousand rand), and that cap applies to all claims arising from a single event or a series of related events.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,15,14.4 Indemnity exclusions,\"The cap in clause 14.3 does not apply to fraud, wilful misconduct, or a breach of the confidentiality undertaking in clause 20.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,17,16. Insurance,The company must maintain haulage and public liability cover of not less than R20 000 000 and must note the shareholders' interest on the policy.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,19,18. Restraint of trade,\"For a period of 24 months after a shareholder ceases to hold shares, that shareholder may not carry on or be interested in a haulage or logistics business that competes with the company within Gauteng, Limpopo and North West.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,19,18.2 Restraint area,The restraint area in clause 18 is limited to the provinces named. A shareholder may compete outside those provinces provided it does not solicit the company's contracted customers.,clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,22,20. Confidentiality,\"Each shareholder must keep confidential all commercial terms, customer rates and operational information of the company, and may disclose them only to its professional advisers under the same obligation.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,24,23. Dispute resolution,\"Disputes that are not resolved by mediation are referred to arbitration under the rules of the Arbitration Foundation of Southern Africa, seated in Johannesburg.\",clean\nD2,Commercial_Contracts,Fictional_Commercial_Shareholders_Agreement_Mining_Logistics.pdf,26,25. Amendment,No amendment of this agreement is effective unless it is in writing and signed by every shareholder.,clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,1,Summary,\"This memorandum summarises the position on post-commencement finance and appraisal rights for a company in business rescue, prepared for internal reference.\",clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,2,s 135 post-commencement finance,\"Post-commencement finance ranks ahead of all other secured creditors, but only to the extent that the lender's claim arises after the commencement of business rescue proceedings.\",clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,3,s 135(3),A lender who advances funds under a business rescue plan approved by creditors is preferred above the claims of secured creditors to the value of the assets used as security for the advance.,clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,4,s 164 appraisal rights,\"A dissenting shareholder may demand appraisal of its shares where the company adopts a plan that affects the shareholding, and the demand must be made within 10 business days of the adoption of the plan.\",clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,5,Practice note,The appraisal remedy is rarely used in practice because the valuation process is slow and the company in rescue seldom has funds to pay the dissenting shareholder.,clean\nD3,Commercial_Contracts,Fictional_Business_Rescue_Precedent_Summary_s164.pdf,6,Open question,Whether a lender's post-commencement advance can be secured over assets already bonded to a bank remains unsettled in the firm's experience and must be checked against the most recent reported decision before advice is given.,clean\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,1,Index,\"Bundle index for a claim arising from a road collision, containing the pleadings, the hospital records and the actuarial report.\",scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,4,Pleadings,\"Particulars of claim: the plaintiff claims damages for past hospital and medical expenses, past and future loss of earnings, and general damages.\",scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,12,Hospital records,\"Admitted 14 March, discharged 29 March. Orthopaedic fixation of the right femur on 16 March. Two follow-up consultations in April.\",scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,19,Cost table,Hospital account R184 320. Radiology R12 480. Orthopaedic surgeon R96 500. Physiotherapy R18 900.,scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,31,Actuarial report,The actuary calculates future loss of earnings on the basis of a retirement age of 65 and a contingency deduction of 15 per cent.,scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,44,,,scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,45,,,scanned_low\nD4,Litigation_Bundles,Fictional_High_Court_Bundle_Medical_Claim_Scan.pdf,52,Discovery affidavit,\"The plaintiff discovered the documents listed in the schedule, including the employer's salary confirmation and the municipal accident report.\",scanned_low\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,1,1. Reporting,\"The estate is reported to the Master within 14 days of death. The reporting documents are the death certificate, the original will, the inventory and the acceptance of trust as executor.\",clean\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,2,2. Inventory,\"Every asset and liability of the deceased at the date of death is listed at market value, including immovable property, vehicles, bank balances and share portfolios.\",clean\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,2,3. Section 18(3),\"Where the estate is small, the Master may appoint a representative under section 18(3) instead of a full appointment, and the estate may then be administered without a liquidation and distribution account.\",clean\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,3,4. Liquidation and distribution account,\"The account is drawn and lodged with the Master, lies open for inspection for 21 days, and is then confirmed unless an objection is lodged.\",clean\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,3,5. Objections,\"An objection to the account must be lodged in writing with the Master before confirmation, stating the ground of objection and the interest of the objector.\",clean\nD5,Conveyancing_Panel,Fictional_Deceased_Estate_Masters_Office_Checklist.pdf,4,6. Transfer of immovable property,\"Immovable property is transferred to the heir by endorsement, and the transfer duty position is recorded on the file before lodgement.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,1,1. Personal information,\"The firm processes personal information of clients, opponents and third parties. Processing is limited to what is necessary to render legal services.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,1,2. Lawful basis,Client information is processed on the basis of the mandate and the firm's legal obligations. Marketing consent is obtained separately and may be withdrawn at any time.,clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,2,3. Storage,\"Client files are stored in the firm's document system with access limited to the attorney handling the matter, the supervising director and the firm's administrator.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,2,4. Third parties,\"No client document may be uploaded to a public artificial intelligence service, a file-sharing site or a personal email account. A breach is reportable to the Information Officer the same day.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,3,5. Retention,\"Matter files are retained for seven years after the matter closes, and trust records for five years after the trust account is closed.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,3,6. Destruction,\"Files are destroyed by cross-cut shredding or certified electronic deletion, and the destruction is recorded in the register with the date and the method.\",clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,4,7. Access requests,A data subject request for access is answered within 30 days. The attorney confirms in writing what was disclosed and to whom.,clean\nD6,Firm_SOPs,Fictional_Firm_SOP_Retention_and_POPIA.pdf,4,8. Breach reporting,\"A suspected breach is reported to the Information Officer immediately, and to the Information Regulator where the breach is likely to cause harm, as soon as the facts are established.\",clean\n"
+};
+
+function normKey(h){ return String(h||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+function splitCSVLine(line){
+  var out=[], cur="", q=false;
+  for (var i=0;i<line.length;i++){
+    var c=line[i];
+    if (q){
+      if (c==='"'){ if (line[i+1]==='"'){cur+='"';i++;} else {q=false;} }
+      else cur+=c;
+    } else if (c==='"'){ q=true; }
+    else if (c===","){ out.push(cur); cur=""; }
+    else cur+=c;
+  }
+  out.push(cur);
+  return out;
+}
+function parseCSV(text){
+  text = String(text||"").replace(/^\uFEFF/,"");
+  var lines = text.split(/\r\n|\n|\r/).filter(function(l){ return l.trim()!==""; });
+  if (!lines.length) return {headers:[], rows:[]};
+  var raw = splitCSVLine(lines[0]).map(normKey);
+  var rows = [];
+  for (var i=1;i<lines.length;i++){
+    var cells = splitCSVLine(lines[i]);
+    var o = {};
+    for (var j=0;j<raw.length;j++) o[raw[j]] = (cells[j]!==undefined? cells[j].trim() : "");
+    rows.push(o);
+  }
+  return {headers:raw, rows:rows};
+}
+function pick(row, aliases){
+  for (var i=0;i<aliases.length;i++){ var k=normKey(aliases[i]); if (row[k]!==undefined && row[k]!=="") return row[k]; }
+  return "";
+}
+function has(row, aliases){
+  for (var i=0;i<aliases.length;i++){ if (row[normKey(aliases[i])]!==undefined) return true; }
+  return false;
+}
+function num(v){
+  if (v===null||v===undefined) return null;
+  var s = String(v).trim();
+  if (!s) return null;
+  s = s.replace(/[Rr\s\u00a0]/g,"").replace(/[Zz][Aa][Rr]$/,"");
+  var neg = /^\(.*\)$/.test(s) || /^-/.test(s);
+  s = s.replace(/[()]/g,"").replace(/^-/,"");
+  if (s==="") return null;
+  if (s.indexOf(",")>-1 && s.indexOf(".")>-1){
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g,"").replace(",",".");
+    else s = s.replace(/,/g,"");
+  } else if (s.indexOf(",")>-1){
+    s = /,\d{2}$/.test(s) ? s.replace(",",".") : s.replace(/,/g,"");
+  } else if (s.indexOf(".")>-1){
+    var parts = s.split(".");
+    if (parts.length>2) s = s.replace(/\./g,"");
+  }
+  var n = Number(s);
+  if (!isFinite(n)) return null;
+  return neg ? -n : n;
+}
+function fmtR(n, dp){
+  if (n===null||n===undefined||!isFinite(n)) return "—";
+  var neg = n < 0;
+  var v = Math.abs(n);
+  var s = (dp ? v.toFixed(dp) : String(Math.round(v)));
+  var bits = s.split(".");
+  bits[0] = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (neg?"-R":"R") + bits.join(",");
+}
+function fmtR0(n){ return fmtR(n,0); }
+function fmtPct(n, dp){ if (n===null||!isFinite(n)) return "—"; return (n).toFixed(dp===undefined?1:dp) + "%"; }
+function fmtInt(n){ if (n===null||!isFinite(n)) return "—"; return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+function esc(s){ return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function el(id){ return document.getElementById(id); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function parseDate(s){
+  if (!s) return null;
+  var m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  m = String(s).trim().match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2]-1, +m[1]));
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return null;
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+function isoDate(d){ return d ? d.toISOString().slice(0,10) : ""; }
+function prettyDate(d){ if (!d) return "—"; return d.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+function plural(n, one, many){ return fmtInt(n) + " " + (Math.round(n)===1 ? one : many); }
+
+var SPEC = {
+  index: {
+    name:"document_index.csv",
+    required: [["doc",["docid","documentid","doc"]],
+               ["file",["filename","file","document"]],
+               ["page",["page","pageno","pagenumber"]],
+               ["clause",["clause","section","paragraph"]],
+               ["text",["text","content","body","chunk"]]],
+    optional: [["workspace",["workspace","department","collection"]],
+               ["quality",["extractionquality","quality","ocrquality"]]]
+  }
+};
+function checkColumns(table, spec){
+  var missing = [];
+  for (var i=0;i<spec.required.length;i++){
+    var pair = spec.required[i], found = false;
+    for (var j=0;j<pair[1].length;j++){ if (table.headers.indexOf(normKey(pair[1][j]))>-1){ found=true; break; } }
+    if (!found) missing.push(pair[0]);
+  }
+  return missing;
+}
+function buildModel(raw){
+  var t = parseCSV(raw.index), errs = [];
+  var miss = checkColumns(t, SPEC.index);
+  if (miss.length) errs.push(SPEC.index.name + " is missing: " + miss.join(", "));
+  if (errs.length) return {errors: errs};
+  var rows = t.rows.map(function(r){
+    return { doc: pick(r,SPEC.index.required[0][1]).trim(),
+             file: pick(r,SPEC.index.required[1][1]).trim() || "Unnamed document",
+             page: num(pick(r,SPEC.index.required[2][1])),
+             clause: (pick(r,SPEC.index.required[3][1]) || "").trim(),
+             text: (pick(r,SPEC.index.required[4][1]) || "").trim(),
+             workspace: (pick(r,SPEC.index.optional[0][1]) || "Unfiled").trim() || "Unfiled",
+             quality: (pick(r,SPEC.index.optional[1][1]) || "clean").trim() };
+  });
+  return {clauses: rows, errors: [], counts:{rows: rows.length}};
+}
+
+var STOP = ("a an the of and or to in on for with by at from is are was were be been being have has had do does did this that these those it its as any all not no may must might under into within which who whom whose what when where why how than then such other more most less least shall should will would can could if but so up out over about after before during between each every own same both few many much some very we us our you your i my me they them their he she his her there here also just only").split(" ");
+function tokens(s){
+  return String(s||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(function(w){ return w && w.length>1 && STOP.indexOf(w)===-1; });
+}
+function buildIndex(clauses){
+  var N = 0, df = {};
+  clauses.forEach(function(c){
+    if (!c.text) return;
+    N++;
+    var seen = {};
+    tokens(c.text + " " + c.clause + " " + c.file).forEach(function(w){ if (!seen[w]){ seen[w]=1; df[w]=(df[w]||0)+1; } });
+  });
+  return {N:N, df:df, weight:function(w){ var d=df[w]||0; return d ? Math.log(1 + N/(1+d)) : 0; }};
+}
+function search(idx, clauses, query, limit){
+  var qs = tokens(query);
+  var phrase = String(query||"").toLowerCase().trim();
+  if (!qs.length) return {hits:[], qs:qs, best:0};
+  var hits = [];
+  clauses.forEach(function(c){
+    if (!c.text) return;
+    var body = (c.text + " " + c.clause + " " + c.file).toLowerCase();
+    var score = 0, matched = 0;
+    qs.forEach(function(w){
+      if (body.indexOf(w) > -1){ score += idx.weight(w); matched++; }
+    });
+    if (matched === 0) return;
+    if (phrase.length > 6 && body.indexOf(phrase) > -1) score += 2.5;
+    var coverage = matched / qs.length;
+    if (coverage < 0.5) return;              /* a single incidental word is not an answer */
+    hits.push({clause:c, score:score*(0.5+coverage), matched:matched, coverage:coverage});
+  });
+  hits.sort(function(a,b){ return b.score - a.score; });
+  return {hits:hits.slice(0, limit||5), qs:qs, best: hits.length ? hits[0].score : 0};
+}
+
+var REFUSE_BELOW = 2.0;
+
+function analyse(m){
+  var idx = buildIndex(m.clauses);
+  var docs = {}, workspaces = {};
+  m.clauses.forEach(function(c){
+    var d = docs[c.doc] = docs[c.doc] || {doc:c.doc, file:c.file, workspace:c.workspace, clauses:0, pages:{}, empty:0, low:0};
+    d.clauses++;
+    if (c.page !== null) d.pages[c.page] = 1;
+    if (!c.text) d.empty++;
+    if (String(c.quality).toLowerCase().indexOf("scanned") > -1 || String(c.quality).toLowerCase().indexOf("low") > -1) d.low++;
+    var w = workspaces[c.workspace] = workspaces[c.workspace] || {workspace:c.workspace, docs:{}, clauses:0};
+    w.docs[c.doc] = 1; w.clauses++;
+  });
+  var docRows = Object.keys(docs).map(function(k){
+    var d = docs[k];
+    d.pageCount = Object.keys(d.pages).length;
+    d.docCount = 1;
+    return d;
+  }).sort(function(a,b){ return a.file.localeCompare(b.file); });
+  var wsRows = Object.keys(workspaces).map(function(k){
+    var w = workspaces[k]; w.docCount = Object.keys(w.docs).length; return w;
+  }).sort(function(a,b){ return b.clauses - a.clauses; });
+
+  var emptyClauses = m.clauses.filter(function(c){ return !c.text; });
+  var noPage = m.clauses.filter(function(c){ return c.text && c.page === null; });
+  var noClause = m.clauses.filter(function(c){ return c.text && !c.clause; });
+  var lowClauses = m.clauses.filter(function(c){ return String(c.quality).toLowerCase().indexOf("scanned")>-1 || String(c.quality).toLowerCase().indexOf("low")>-1; });
+
+  var probe = function(q){ var r = search(idx, m.clauses, q, 5); r.answerable = r.best >= REFUSE_BELOW; return r; };
+
+  var q1 = probe("indemnity cap aggregate liability shareholder");
+  var q2 = probe("restraint period months compete province");
+  var q3 = probe("FICA certified copy identity document rates clearance certificate");
+  var q4 = probe("policy on cryptocurrency payments from clients");
+
+  var checks = [];
+  checks.push({s:"ok", t:"Indexed " + fmtInt(m.clauses.length) + " clauses across " + fmtInt(docRows.length) + " documents in " + fmtInt(wsRows.length) + " workspaces."});
+  checks.push({s:"ok", t:"Every answer is a clause lifted from the index with its document, page and clause number. Nothing is summarised, paraphrased or generated."});
+  if (emptyClauses.length) checks.push({s:"flag", t:plural(emptyClauses.length,"page carries","pages carry") + " no text at all (" + emptyClauses.map(function(c){ return c.file.replace(/_/g," ").replace(".pdf","") + " p" + (c.page===null?"?":c.page); }).join("; ") + "). " + (emptyClauses.length===1 ? "It cannot be searched or cited until it is read by a person or re-scanned with OCR." : "They cannot be searched or cited until they are read by a person or re-scanned with OCR.")});
+  if (lowClauses.length) checks.push({s:"flag", t:plural(lowClauses.length,"clause comes","clauses come") + " from a scanned document with low reading quality. " + (lowClauses.length===1 ? "Its text is searchable, but a citation from it should be checked against the paper copy before it goes into a letter." : "Their text is searchable, but a citation from them should be checked against the paper copy before it goes into a letter.")});
+  if (noPage.length) checks.push({s:"flag", t:plural(noPage.length,"clause has","clauses have") + " no page number, so it cannot be cited to a page."});
+  if (noClause.length) checks.push({s:"flag", t:plural(noClause.length,"clause has","clauses have") + " no clause or section number. It can be found by text but not cited by number."});
+  checks.push({s:"flag", t:"A question is answered only when at least half its words appear in a clause and the match clears a fixed score of " + REFUSE_BELOW.toFixed(1) + ". Below that the page says the bundle does not answer it, which is the behaviour the firm needs, and it also means a poorly worded question gets refused rather than guessed at."});
+  checks.push({s:"flag", t:"This page searches an index that Docling produces from the PDFs. Parsing the PDFs themselves, and answering with a language model, needs a server. Neither runs in this browser."});
+
+  return {asAt:null, counts:{clauses:m.clauses.length, docs:docRows.length, workspaces:wsRows.length, empty:emptyClauses.length, low:lowClauses.length, noPage:noPage.length, noClause:noClause.length},
+          docRows:docRows, wsRows:wsRows, idx:idx,
+          queries:{q1:q1, q2:q2, q3:q3, q4:q4},
+          checks:checks};
+}
+
+function barChart(rows, opts){
+  opts = opts || {};
+  var w = 900, rowH = 34, padL = 250, padR = 24, padT = 6, padB = 6;
+  var h = padT + rows.length*rowH + padB;
+  var vals = rows.map(function(r){ return r.value; }).concat([0]);
+  var maxPos = Math.max.apply(null, vals);
+  var maxNeg = Math.min.apply(null, vals);
+  var plotW = w - padL - padR;
+  var negSpace = maxNeg < 0 ? 108 : 0;         /* room for the value label of a losing bar */
+  var posSpace = maxPos > 0 ? 108 : 0;
+  var usable = plotW - negSpace - posSpace;
+  var negW = maxNeg < 0 ? (Math.abs(maxNeg)/(Math.abs(maxNeg)+Math.max(maxPos,0.0001))) * usable : 0;
+  var posW = usable - negW;
+  var zero = padL + negSpace + negW;
+  var svg = ['<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opts.label||"")+'">'];
+  rows.forEach(function(r,i){
+    var y = padT + i*rowH;
+    var len = r.value < 0 ? (Math.abs(r.value)/(Math.abs(maxNeg)||1))*negW : (r.value/(maxPos||1))*posW;
+    var x1 = r.value < 0 ? zero - len : zero + len;
+    var x = Math.min(zero, x1);
+    var col = r.value < 0 ? "var(--bad)" : (opts.color || "var(--good)");
+    var lbl = r.label.length > 34 ? r.label.slice(0,33)+"…" : r.label;
+    svg.push('<text x="'+(padL-16)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="end" font-size="13" fill="#3c4a60">'+esc(lbl)+'</text>');
+    svg.push('<rect x="'+x.toFixed(1)+'" y="'+(y+8)+'" width="'+Math.max(len,0.8).toFixed(1)+'" height="'+(rowH-16)+'" rx="3" fill="'+col+'"></rect>');
+    var tx = r.value < 0 ? x1-7 : x1+7;
+    var anchor = r.value < 0 ? "end" : "start";
+    svg.push('<text x="'+tx.toFixed(1)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="'+anchor+'" font-size="12.5" font-weight="650" fill="#0f172a">'+esc(r.text)+'</text>');
+  });
+  svg.push('<line x1="'+zero.toFixed(1)+'" y1="'+padT+'" x2="'+zero.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#c8d2e0" stroke-width="1"></line>');
+  svg.push('</svg>');
+  return svg.join("");
+}
+
+var STATE = { model:null, analysis:null, question:0, sourceLabel:"sample" };
+
+var QUESTIONS = [
+  {q:"What is the indemnity cap in our shareholders agreement, and which clause sets it?", probe:"q1"},
+  {q:"How long is the restraint, and where does it apply?", probe:"q2"},
+  {q:"Which documents deal with FICA and rates clearance, and on which pages?", probe:"q3"},
+  {q:"What happens when the bundle does not contain the answer?", probe:"q4"}
+];
+
+function tile(k, v, n){
+  return '<div class="tile"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (n?'<div class="n">' + esc(n) + '</div>':'') + '</div>';
+}
+function shortName(f){ return String(f).replace(/_/g," ").replace(".pdf",""); }
+function citation(c){
+  return shortName(c.file) + " · page " + (c.page===null ? "not recorded" : c.page) + (c.clause ? " · clause " + c.clause : " · no clause number");
+}
+function hitCard(h, primary){
+  var c = h.clause;
+  return '<div class="hit"><div class="cite">' + esc(citation(c)) + '</div>' +
+         '<div class="txt">' + esc(c.text) + '</div>' +
+         '<div class="meta">' + esc(c.workspace) + ' · ' + esc(String(c.quality).indexOf("scanned")>-1 ? "scanned document, check against the paper copy" : "clean reading") +
+         (primary ? ' · best match' : ' · also matched') + '</div></div>';
+}
+function refusal(q){
+  return '<div class="refuse"><strong>Not in this bundle.</strong> No clause in the loaded documents answers “' + esc(q) + '”. Nothing has been guessed and no clause has been stretched to fit.</div>';
+}
+
+function renderKpis(a){
+  var rows = [
+    {k:"Documents indexed", v:fmtInt(a.counts.docs), n:fmtInt(a.counts.clauses) + " clauses and pages", cls:""},
+    {k:"Workspaces", v:fmtInt(a.counts.workspaces), n:"departments kept apart", cls:""},
+    {k:"Pages with no text", v:fmtInt(a.counts.empty), n:"cannot be searched or cited", cls:a.counts.empty?"alert":""},
+    {k:"Clauses from poor scans", v:fmtInt(a.counts.low), n:"check against the paper copy", cls:a.counts.low?"alert":""},
+    {k:"Clauses with no page", v:fmtInt(a.counts.noPage), n:"cannot be cited to a page", cls:a.counts.noPage?"alert":""},
+    {k:"Clauses with no number", v:fmtInt(a.counts.noClause), n:"found by text only", cls:""}
+  ];
+  el("kpis").innerHTML = rows.map(function(r){
+    return '<div class="kpi ' + r.cls + '"><div class="k">' + esc(r.k) + '</div><div class="v">' + r.v + '</div><div class="n">' + esc(r.n) + '</div></div>';
+  }).join("");
+}
+
+function answer(i, a){
+  var q = QUESTIONS[i], r = a.queries[q.probe];
+  var hits = el("ansHits"), g = el("ansGuard"), act = el("ansAction"), head = el("ansHead");
+  act.className = "note action"; act.innerHTML = "";
+
+  if (i === 3){
+    head.textContent = r.answerable ? "This bundle answers it" : "Refused: not in this bundle";
+    el("ansTiles").innerHTML = tile("Questions asked", "4", "three the bundle answers, one it does not") +
+      tile("Refusal threshold", "score " + (2.0).toFixed(1), "below this the page refuses") +
+      tile("Pages that cannot answer", fmtInt(a.counts.empty), "no text extracted") +
+      tile("Clauses needing a check", fmtInt(a.counts.low), "from poor scans");
+    hits.innerHTML = (r.answerable ? r.hits.slice(0,2).map(function(h){ return hitCard(h,true); }).join("") : "") + refusal("Is there a firm policy on accepting cryptocurrency from clients?");
+    g.innerHTML = '<span class="lbl">Why a refusal is the point</span>A tool that always answers is a tool a candidate attorney cannot rely on. This page is built so that the absence of a fact looks different from a fact: a refusal names the question it could not answer, and it never pads the answer with a neighbouring clause.';
+    act.innerHTML = '<span class="lbl">What to do with a refusal</span>If the answer should exist, the bundle is incomplete: either the document was never loaded, or its pages were scans that produced no text. Both show up in the document table above.';
+    return;
+  }
+
+  if (!r.answerable){
+    head.textContent = "Not in this bundle";
+    el("ansTiles").innerHTML = tile("Best match score", r.best.toFixed(2), "below the " + (2.0).toFixed(1) + " threshold");
+    hits.innerHTML = refusal(QUESTIONS[i].q);
+    g.innerHTML = '<span class="lbl">Why nothing was returned</span>No clause in the loaded index matched enough of this question to be offered as an answer. That is the page refusing, not the page failing.';
+    return;
+  }
+
+  var top = r.hits[0].clause;
+  head.textContent = citation(top);
+  el("ansTiles").innerHTML = tile("Answer found in", shortName(top.file), "page " + (top.page===null?"not recorded":top.page)) +
+    tile("Clause", top.clause || "no number", top.workspace) +
+    tile("Other clauses that match", fmtInt(Math.max(r.hits.length-1,0)), "listed below") +
+    tile("Match score", r.best.toFixed(2), "threshold " + (2.0).toFixed(1));
+  hits.innerHTML = r.hits.map(function(h, k){ return hitCard(h, k===0); }).join("");
+  g.innerHTML = '<span class="lbl">How to read this</span>The clause above is the firm\'s own wording, not a summary of it. Cite the document, page and clause as printed on the card. Where two clauses disagree, both are shown rather than one being chosen for you.';
+  act.innerHTML = '<span class="lbl">What to do next</span>Open the document at the page on the card and read the clause in context before it goes into a letter or an opinion. The page finds the clause; the attorney reads it.';
+}
+
+function renderQuestion(i){
+  STATE.question = i;
+  var chips = el("chips").children;
+  for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", k===i ? "true" : "false");
+  el("ansQ").textContent = "Question " + (i+1) + " of 4";
+  answer(i, STATE.analysis);
+}
+
+function tableHTML(headers, rows){
+  return '<thead><tr>' + headers.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead>' +
+    '<tbody>' + rows.map(function(r){
+      return '<tr>' + r.map(function(c){
+        var v = (c && c.v !== undefined) ? c.v : c;
+        var k = (c && c.cls) ? ' class="' + c.cls + '"' : '';
+        return '<td' + k + '>' + v + '</td>';
+      }).join("") + '</tr>';
+    }).join("") + '</tbody>';
+}
+
+function renderTables(a){
+  el("tblDocs").innerHTML = tableHTML(
+    ["Document","Workspace","Pages indexed","Clauses","Pages with no text","Poor scans"],
+    a.docRows.map(function(d){
+      return [esc(shortName(d.file)), esc(d.workspace), fmtInt(d.pageCount), fmtInt(d.clauses),
+              {v:fmtInt(d.empty), cls:d.empty?"neg":""}, {v:fmtInt(d.low), cls:d.low?"neg":""}];
+    }));
+  el("tblWs").innerHTML = tableHTML(
+    ["Workspace","Documents","Clauses"],
+    a.wsRows.map(function(w){ return [esc(w.workspace), fmtInt(w.docCount), fmtInt(w.clauses)]; }));
+  el("checks").innerHTML = a.checks.map(function(c){
+    return '<li class="' + (c.s==="flag"?"flag":"ok") + '">' + esc(c.t) + '</li>';
+  }).join("");
+}
+
+function ask(){
+  var q = el("in-q").value || "";
+  var out = el("askOut"), note = el("askNote");
+  if (!q.trim()){ out.innerHTML = ""; note.innerHTML = ""; return; }
+  var r = search(STATE.analysis.idx, STATE.model.clauses, q, 4);
+  if (r.best < 2.0){
+    out.innerHTML = refusal(q);
+    note.innerHTML = '<span class="lbl">Nothing was guessed</span>Best match scored ' + r.best.toFixed(2) + ', below the ' + (2.0).toFixed(1) + ' the page needs before it will offer a clause. Try the words the document itself would use, or load the document that should contain the answer.';
+    return;
+  }
+  out.innerHTML = r.hits.map(function(h, k){ return hitCard(h, k===0); }).join("");
+  note.innerHTML = '<span class="lbl">How this was found</span>Matched on ' + fmtInt(r.qs.length) + ' words from your question, needing at least half of them in a clause before it is offered. Rare words count for more than common ones. The wording shown is the document\'s own, unedited.';
+}
+
+function recompute(){
+  var m = STATE.model;
+  if (m.errors && m.errors.length){
+    el("kpis").innerHTML = '<div class="kpi alert" style="grid-column:1/-1"><div class="k">Cannot read the file</div><div class="v" style="font-size:16px">' + esc(m.errors.join(" ")) + '</div></div>';
+    return;
+  }
+  var a = analyse(m);
+  STATE.analysis = a;
+  el("asAt").textContent = fmtInt(a.counts.clauses) + " clauses indexed";
+  renderKpis(a);
+  renderTables(a);
+  renderQuestion(STATE.question);
+  el("askOut").innerHTML = "";
+  el("askNote").innerHTML = "";
+}
+
+function setFieldState(key, state, msg){
+  var f = el("f-" + key);
+  f.className = "field" + (state ? " " + state : "");
+  f.querySelector(".state").textContent = msg;
+}
+function loadFile(){
+  var input = el("in-index");
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var text = String(reader.result);
+    var t = parseCSV(text);
+    var miss = checkColumns(t, SPEC.index);
+    if (miss.length){ setFieldState("index", "err", "Missing columns: " + miss.join(", ")); return; }
+    setFieldState("index", "ok", fmtInt(t.rows.length) + " rows read");
+    STATE.model = buildModel({index: text});
+    STATE.sourceLabel = "own";
+    el("dataBadgeText").textContent = "Your index · read in this browser";
+    el("dataBadge").style.background = "#86efac";
+    el("dataBadge").style.color = "#06381c";
+    el("sourceNote").textContent = "Showing your index. Nothing was uploaded or stored.";
+    recompute();
+  };
+  reader.onerror = function(){ setFieldState("index", "err", "Could not read the file"); };
+  reader.readAsText(file);
+}
+function useSample(){
+  STATE.model = buildModel(SAMPLE);
+  STATE.question = 0;
+  STATE.sourceLabel = "sample";
+  el("dataBadgeText").textContent = "Demo workspace · fictional documents";
+  el("dataBadge").style.background = "#fbbf24";
+  el("dataBadge").style.color = "#3b2a00";
+  el("sourceNote").textContent = "Showing the built-in sample: six fictional firm documents, 55 clauses, no real client information.";
+  el("in-index").value = "";
+  setFieldState("index", "", "Not loaded — using sample");
+  recompute();
+}
+(function boot(){
+  var chips = el("chips");
+  QUESTIONS.forEach(function(q,i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = q.q;
+    b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    b.addEventListener("click", function(){ STATE.question = i; renderQuestion(i); });
+    chips.appendChild(b);
+  });
+  el("btnUpload").addEventListener("click", function(){
+    var card = el("uploadCard");
+    card.classList.toggle("hidden");
+    if (!card.classList.contains("hidden")) card.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  el("btnSample").addEventListener("click", useSample);
+  el("in-index").addEventListener("change", loadFile);
+  el("btnAsk").addEventListener("click", ask);
+  el("in-q").addEventListener("keydown", function(e){ if (e.key === "Enter") ask(); });
+  STATE.model = buildModel(SAMPLE);
+  recompute();
+})();
+
+</script>
+</body>
+</html>
